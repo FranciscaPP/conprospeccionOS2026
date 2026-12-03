@@ -21,6 +21,7 @@ USER_KEY = "master_user"
 _DISPLAY_NAMES = {
     "francisca": "Francisca Polanco",
     "nora": "Nora",
+    "mary": "Mari",
 }
 
 # Usuarios con acceso restringido -> conjunto de páginas que sí pueden abrir.
