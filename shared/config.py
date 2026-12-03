@@ -135,5 +135,5 @@ def master_passwords() -> dict[str, str]:
     return {
         "francisca": _get("MASTER_PASSWORD_FRANCISCA"),
         "nora":      _get("MASTER_PASSWORD_NORA") or "Nora2026#",
-        "mary":      _get("MASTER_PASSWORD_MARY") or "Mary1597@",
+        "mary":      _get("MASTER_PASSWORD_MARY"),
     }

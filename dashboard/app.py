@@ -34,19 +34,7 @@ st.markdown("""
   [data-testid="stSidebar"] * { color: #f4f4f2 !important; }
   /* Ocultar la lista automatica de paginas: la navegacion se hace por tarjetas */
   [data-testid="stSidebarNav"] { display: none !important; }
-  /* Tarjeta clicable: un boton transparente cubre toda la tarjeta,
-     asi el clic navega DENTRO de la sesion (no recarga, no cierra login).
-     Se posiciona por la clase st-key- del contenedor y del boton. */
-  [class*="st-key-modcard"] { position: relative !important; margin-bottom: 16px; }
-  /* inset:0 estira el boton a TODO el alto de la tarjeta (height:100% no sirve
-     si el padre no tiene alto fijo). Asi el clic funciona en toda la tarjeta. */
-  [class*="st-key-modbtn"] {
-    position: absolute !important; inset: 0 !important; margin: 0 !important; z-index: 3;
-  }
-  [class*="st-key-modbtn"] button {
-    width: 100% !important; height: 100% !important; min-height: 0 !important;
-    opacity: 0 !important; border: none !important; cursor: pointer !important;
-  }
+  [class*="st-key-modcard"] { margin-bottom: 16px; }
   [class*="st-key-modcard"]:hover .module-card {
     box-shadow: 0 8px 22px rgba(0,0,0,0.13);
     border-left-color: #FFCC00;
@@ -133,7 +121,7 @@ st.markdown(f"""
 
 # ── Módulos disponibles (internos, clicables) ──────────────────────────────────
 st.markdown("### Módulos disponibles")
-st.markdown("Haz clic en cualquier tarjeta para abrir su módulo.")
+st.markdown("Usa el botón de cada tarjeta para abrir su módulo.")
 st.markdown("")
 
 MODULOS = [
@@ -189,7 +177,7 @@ for i, m in enumerate(MODULOS):
         if m["page"]:
             with st.container(key=f"modcard{i}"):
                 st.markdown(card_html, unsafe_allow_html=True)
-                if st.button(m["nombre"], key=f"modbtn{i}", use_container_width=True):
+                if st.button(f'Abrir {m["nombre"]}', key=f"modbtn{i}", use_container_width=True):
                     st.switch_page(m["page"])
         else:
             st.markdown(f'<div style="margin-bottom:16px">{card_html}</div>',
