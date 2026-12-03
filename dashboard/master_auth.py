@@ -29,6 +29,7 @@ _DISPLAY_NAMES = {
 # (nombre sin extensión), p. ej. "1_Seguimiento_Reuniones".
 _RESTRICTED_PAGES = {
     "nora": {"1_Seguimiento_Reuniones"},
+    "mary": {"1_Seguimiento_Reuniones"},
 }
 # Página a la que se redirige a un usuario restringido si intenta abrir otra.
 _HOME_PAGE_FOR_RESTRICTED = "pages/1_Seguimiento_Reuniones.py"
