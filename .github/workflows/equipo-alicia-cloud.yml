@@ -38,6 +38,9 @@ concurrency:
 
 jobs:
   run:
+    # PAUSA OPERATIVA: bloquea reportes programados, ejecuciones manuales y
+    # consultas disparadas por equipo-alicia-webhook hasta nuevo aviso.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
